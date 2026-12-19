@@ -3,12 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Studio Two</title>
+    <meta name="theme-color" content="#ffffff" />
+    <title>Studio One</title>
   </head>
   <body>
-    <main id="widget" aria-label="Studio Two widget">
-      <h1 id="heading">Studio Two</h1>
+    <main id="widget" aria-label="Studio One widget">
+      <section class="widget-body" aria-live="polite">
+        <div id="loading-state" class="state-panel" role="status" aria-label="Loading">
+          <span class="loading-mark" aria-hidden="true"></span>
+        </div>
+        <div id="empty-state" class="state-panel">
+          <h1 class="heading">Studio One</h1>
+          <p>Nothing to show right now.</p>
+        </div>
+        <div id="error-state" class="state-panel" role="alert">
+          <h1 class="heading">Studio One</h1>
+          <p>This widget couldn't be displayed.</p>
+        </div>
+        <div id="stale-state" class="state-panel">
+          <h1 class="heading">Studio One</h1>
+          <p>Showing saved content.</p>
+        </div>
+        <div id="data-state" class="state-panel">
+          <h1 class="heading">Studio One</h1>
+        </div>
+      </section>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>
