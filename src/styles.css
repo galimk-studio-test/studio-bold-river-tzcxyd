@@ -135,7 +135,6 @@ body,
   overflow: hidden;
 }
 
-html,
 body {
   background: var(--color-bg);
   color: var(--color-text);
@@ -148,44 +147,37 @@ body {
 }
 
 .widget-body {
-  display: flex;
   flex: 1;
   min-height: 0;
+  display: flex;
   padding: 16px;
   box-sizing: border-box;
 }
 
 .state-panel {
   display: none;
-  width: 100%;
 }
 
 .state-panel.is-visible {
   display: flex;
   flex: 1;
   min-height: 0;
-  flex-direction: column;
-  justify-content: center;
+  width: 100%;
+  align-items: center;
 }
 
-.heading {
+#heading {
   margin: 0;
-  color: var(--brand-blue);
-  font-size: clamp(1.25rem, 7cqi, 2rem);
-  font-weight: 650;
-  line-height: 1.2;
+  color: var(--brand-green);
+  font-size: clamp(1.5rem, 8cqi, 2.25rem);
+  line-height: 1.15;
+  font-weight: 700;
 }
 
-.state-panel p {
-  margin: 8px 0 0;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-}
-
-.loading-mark {
+.skeleton {
   display: block;
-  width: min(70%, 180px);
-  height: 1.5rem;
-  border-radius: 6px;
+  width: 55%;
+  height: 1.8rem;
+  border-radius: 0.35rem;
   background: var(--color-muted);
 }

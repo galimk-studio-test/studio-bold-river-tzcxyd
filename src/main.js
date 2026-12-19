@@ -1,14 +1,15 @@
 import './styles.css';
 
 const panels = {
-  loading: document.querySelector('#loading-state'),
-  empty: document.querySelector('#empty-state'),
-  error: document.querySelector('#error-state'),
-  stale: document.querySelector('#stale-state'),
-  data: document.querySelector('#data-state'),
+  loading: document.querySelector('#loading-panel'),
+  empty: document.querySelector('#empty-panel'),
+  error: document.querySelector('#error-panel'),
+  stale: document.querySelector('#stale-panel'),
+  data: document.querySelector('#data-panel'),
 };
+const heading = document.querySelector('#heading');
 
-/** @param {keyof typeof panels} state */
+/** Show exactly one widget state. @param {'loading'|'empty'|'error'|'stale'|'data'} state */
 function showState(state) {
   for (const [name, panel] of Object.entries(panels)) {
     panel.classList.toggle('is-visible', name === state);
@@ -16,31 +17,27 @@ function showState(state) {
 }
 
 function applyTheme() {
-  const color = getComputedStyle(document.documentElement).getPropertyValue('--brand-blue').trim();
-  const heading = document.querySelector('.heading');
-  if (heading && color) heading.style.color = color;
+  const green = getComputedStyle(document.documentElement).getPropertyValue('--brand-green').trim();
+  if (green) heading.style.color = green;
 }
 
-function initializeFdc3() {
-  if (typeof window.fdc3 === 'undefined') return;
-  try {
-    window.fdc3.addContextListener('fdc3.instrument', (_context) => {
-      try {
-        // The static heading has no instrument-dependent content to update.
-      } catch {
-        // Keep the widget usable if a context callback fails.
-      }
-    });
-  } catch {
-    // Interop is optional in preview and standalone contexts.
-  }
-}
-
-showState('data');
+// Initialize a visible state synchronously, then render this static widget.
+showState('loading');
 applyTheme();
-initializeFdc3();
+showState('data');
 
-const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
-colorScheme.addEventListener('change', applyTheme);
+// Keep the heading's resolved theme color current when the platform or OS theme changes.
 const themeObserver = new MutationObserver(applyTheme);
 themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+if (typeof colorScheme.addEventListener === 'function') {
+  colorScheme.addEventListener('change', applyTheme);
+} else {
+  colorScheme.addListener(applyTheme);
+}
+
+// FDC3 is optional in preview and not needed for this static, non-entity widget.
+// Check presence safely without registering unrelated context listeners.
+if (typeof window.fdc3 !== 'undefined') {
+  // No instrument, date-range, or other context is relevant to this heading-only widget.
+}

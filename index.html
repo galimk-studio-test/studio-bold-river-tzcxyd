@@ -3,31 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>Studio One</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>Recovered</title>
   </head>
   <body>
-    <main id="widget" aria-label="Studio One widget">
-      <section class="widget-body" aria-live="polite">
-        <div id="loading-state" class="state-panel" role="status" aria-label="Loading">
-          <span class="loading-mark" aria-hidden="true"></span>
-        </div>
-        <div id="empty-state" class="state-panel">
-          <h1 class="heading">Studio One</h1>
+    <main id="widget" aria-label="Recovered widget">
+      <div class="widget-body">
+        <section id="loading-panel" class="state-panel" aria-label="Loading" aria-live="polite">
+          <span class="skeleton" aria-hidden="true"></span>
+        </section>
+        <section id="empty-panel" class="state-panel" aria-label="Empty">
           <p>Nothing to show right now.</p>
-        </div>
-        <div id="error-state" class="state-panel" role="alert">
-          <h1 class="heading">Studio One</h1>
-          <p>This widget couldn't be displayed.</p>
-        </div>
-        <div id="stale-state" class="state-panel">
-          <h1 class="heading">Studio One</h1>
-          <p>Showing saved content.</p>
-        </div>
-        <div id="data-state" class="state-panel">
-          <h1 class="heading">Studio One</h1>
-        </div>
-      </section>
+        </section>
+        <section id="error-panel" class="state-panel" aria-label="Error" role="alert">
+          <p>This widget could not be displayed.</p>
+        </section>
+        <section id="stale-panel" class="state-panel" aria-label="Stale data">
+          <p>Content may be out of date.</p>
+        </section>
+        <section id="data-panel" class="state-panel" aria-label="Widget content">
+          <h1 id="heading">Recovered</h1>
+        </section>
+      </div>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>
